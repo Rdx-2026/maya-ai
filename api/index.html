@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Maya AI • Gen-Z Spoken English</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{background:#070913;color:#f8fafc;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .hdr{background:#0f172a;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b}
+  .brand{display:flex;align-items:center;gap:10px}
+  .ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .name{font-size:15px;font-weight:800;color:#e9d5ff}
+  .st{font-size:11px;color:#34d399}
+  .hbtns{display:flex;gap:6px}
+  .ibtn{background:#1e293b;color:#fff;border:1px solid #334155;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer}
+  .ibtn.on{background:linear-gradient(135deg,#8b5cf6,#6366f1);border-color:transparent}
+  .stats{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;background:#0b1120;border-bottom:1px solid #1e293b;font-size:12px}
+  .pills{display:flex;gap:8px}
+  .pill{background:#1e293b;padding:3px 9px;border-radius:20px;font-weight:700}
+  .p1{color:#fb923c}.p2{color:#38bdf8}
+  .rank{font-size:11px;font-weight:700;color:#e879f9;background:rgba(232,121,249,.15);padding:3px 9px;border-radius:20px}
+  .modes{padding:8px 12px;display:flex;gap:7px;overflow-x:auto;background:#0b1120;border-bottom:1px solid #1e293b}
+  .modes::-webkit-scrollbar{display:none}
+  .mbtn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+  .mbtn.on{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border-color:transparent}
+  .chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;word-wrap:break-word}
+  .msg.user{align-self:flex-end;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-bottom-right-radius:4px}
+  .msg.ai{align-self:flex-start;background:#131c31;border:1px solid #26334d;border-bottom-left-radius:4px}
+  .score{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:7px;background:rgba(52,211,153,.15);color:#34d399}
+  .glow{margin-top:8px;padding:8px 10px;background:rgba(6,182,212,.12);border-left:3px solid #06b6d4;border-radius:6px;font-size:13px;color:#a5f3fc}
+  .tip{margin-top:8px;padding:8px 10px;background:rgba(250,204,21,.1);border-left:3px solid #facc15;border-radius:6px;font-size:13.5px;color:#fef08a}
+  .brow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .sbtn{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:5px 10px;border-radius:14px;font-size:11.5px;font-weight:600;cursor:pointer}
+  .sbtn.bn{background:#0f766e;border-color:#14b8a6;color:#fff}
+  .bar{background:#0f172a;padding:9px 10px;border-top:1px solid #1e293b;display:flex;gap:7px;align-items:center}
+  .ltog{background:#1e293b;color:#fff;border:1px solid #334155;padding:0 9px;height:42px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer}
+  .ltog.bn{background:#0f766e;border-color:#14b8a6}
+  .bar input{flex:1;min-width:0;background:#1e293b;color:#fff;border:1px solid #334155;padding:11px 13px;border-radius:22px;font-size:14.5px;outline:none}
+  .cbtn{width:42px;height:42px;border-radius:50%;border:none;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mic{background:#1e293b;color:#fff}.mic.rec{background:#ef4444}
+  .snd{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff}
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="brand">
+      <div class="ava">👩‍🏫</div>
+      <div><div class="name">Maya AI ✨</div><div class="st" id="st">● Online • Gen-Z Coach</div></div>
+    </div>
+    <div class="hbtns">
+      <button class="ibtn on" id="autoBtn">🔊 Auto</button>
+      <button class="ibtn" id="clrBtn" title="Reset Chat">🔄</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="pills">
+      <div class="pill p1">🔥 <span id="stk">1</span> Day</div>
+      <div class="pill p2">⚡ <span id="xp">0</span> XP</div>
+    </div>
+    <div class="rank" id="rnk">🌱 Rookie</div>
+  </div>
+
+  <div class="modes" id="modes">
+    <button class="mbtn on" data-m="chill">💬 Chill Talk</button>
+    <button class="mbtn" data-m="roast">🔥 Roast & Fix</button>
+    <button class="mbtn" data-m="roleplay">🎬 Main Character</button>
+    <button class="mbtn" data-m="interview">💼 Interview</button>
+    <button class="mbtn" data-m="quiz">⚡ Rapid Quiz</button>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="bar">
+    <button class="ltog" id="langBtn">EN</button>
+    <button class="cbtn mic" id="micBtn">🎤</button>
+    <input type="text" id="inp" placeholder="English ba Bangla-y likhun..." />
+    <button class="cbtn snd" id="sndBtn">➤</button>
+  </div>
+
+<script>
+(function(){
+  const getS=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+  const setS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+  let xp=parseInt(getS("maya_xp","0"),10)||0, streak=parseInt(getS("maya_streak","1"),10)||1;
+  let mode="chill", autoSpeak=true, micLang="en-IN", history=[];
+
+  const $=id=>document.getElementById(id);
+  const chat=$("chat"), inp=$("inp"), st=$("st");
+
+  function updStats(add){
+    xp+=add; setS("maya_xp",xp); $("xp").textContent=xp;
+    const today=new Date().toDateString(), last=getS("maya_day","");
+    if(last&&last!==today){ streak=((new Date(today)-new Date(last))/864e5===1)?streak+1:1; }
+    setS("maya_day",today); setS("maya_streak",streak); $("stk").textContent=streak;
+    $("rnk").textContent=xp>=500?"👑 Legend":xp>=300?"🎬 Main Character":xp>=150?"🔥 Smooth Talker":xp>=50?"⚡ Vibe Checker":"🌱 Rookie";
+  }
+
+  const modeInfo={
+    chill:"Friendly Gen-Z Spoken English mentor. Casual relatable talk.",
+    roast:"Playfully and lovingly roast grammar mistakes with light Gen-Z humor, then fix cleanly.",
+    roleplay:"Act out fun Main Character scenarios like London cafe, airport, or party.",
+    interview:"Modern startup HR interviewer. Ask one smart interview question at a time.",
+    quiz:"Give one fun Spoken English translation or grammar challenge at a time."
+  };
+
+  function sysPrompt(){
+    return `You are Maya AI, a cool Gen-Z Spoken English coach for Bengali learners. Mode: ${modeInfo[mode]}
+Use these exact tags:
+---SCORE---
+[number 40-100]
+---REPLY---
+[2 short clear English sentences + 1 follow-up question]
+---GLOWUP---
+[Natural, pro-level English version of what the student said]
+---TIP---
+[Short friendly coaching in Bengali script (বাংলা অক্ষরে) so Bengali voice can read it]`;
+  }
+
+  function spk(txt,lang,cb){
+    if(!("speechSynthesis" in window)||!txt)return;
+    const u=new SpeechSynthesisUtterance(txt.replace(/[*#_`~]/g,"").trim());
+    u.lang=lang; u.rate=0.96;
+    const vs=window.speechSynthesis.getVoices();
+    const v=vs.find(x=>x.lang.toLowerCase().includes(lang.toLowerCase()))||vs.find(x=>x.lang.toLowerCase().startsWith(lang.split("-")[0]));
+    if(v)u.voice=v;
+    if(cb)u.onend=cb;
+    window.speechSynthesis.speak(u);
+  }
+  function spkBoth(e,b){ if(!("speechSynthesis" in window))return; window.speechSynthesis.cancel(); spk(e,"en-IN",()=>{if(b)spk(b,"bn-IN");}); }
+
+  const fmt=s=>s.replace(/</g,"&lt;").replace(/\n/g,"<br>").replace(/\*\*(.*?)\*\*/g,"<b>$1</b>");
+
+  function addMsg(who,d){
+    const div=document.createElement("div"); div.className="msg "+who;
+    if(who==="user"){ div.innerHTML=fmt(d.text); }
+    else{
+      let h="";
+      if(d.score) h+=`<div class="score">✨ Vibe Score: ${d.score}/100 • +15 XP</div>`;
+      h+=`<div>${fmt(d.reply)}</div>`;
+      if(d.glow) h+=`<div class="glow">⚡ <b>Pro Glow-Up:</b> ${fmt(d.glow)}</div>`;
+      if(d.tip) h+=`<div class="tip">💡 <b>বাংলা টিপস:</b><br>${fmt(d.tip)}</div>`;
+      div.innerHTML=h;
+      const row=document.createElement("div"); row.className="brow";
+      const b1=document.createElement("button"); b1.className="sbtn"; b1.textContent="🔊 English";
+      b1.onclick=()=>{window.speechSynthesis.cancel();spk(d.reply,"en-IN");}; row.appendChild(b1);
+      if(d.glow){
+        const b2=document.createElement("button"); b2.className="sbtn"; b2.textContent="⚡ Glow-Up";
+        b2.onclick=()=>{window.speechSynthesis.cancel();spk(d.glow,"en-IN");}; row.appendChild(b2);
+      }
+      if(d.tip){
+        const b3=document.createElement("button"); b3.className="sbtn bn"; b3.textContent="🔊 বাংলা";
+        b3.onclick=()=>{window.speechSynthesis.cancel();spk(d.tip,"bn-IN");}; row.appendChild(b3);
+      }
+      div.appendChild(row);
+    }
+    chat.appendChild(div); chat.scrollTop=chat.scrollHeight;
+  }
+
+  function parseAI(raw){
+    const get=(t,ns)=>{const i=raw.indexOf(t);if(i<0)return"";let s=i+t.length,e=raw.length;ns.forEach(n=>{const x=raw.indexOf(n,s);if(x>=0&&x<e)e=x;});return raw.slice(s,e).trim();};
+    const score=get("---SCORE---",["---REPLY---","---GLOWUP---","---TIP---"]).replace(/\D/g,"");
+    let reply=get("---REPLY---",["---GLOWUP---","---TIP---"]);
+    const glow=get("---GLOWUP---",["---TIP---"]);
+    const tip=get("---TIP---",[]);
+    if(!reply) reply=raw.replace(/---(SCORE|REPLY|GLOWUP|TIP)---/g,"").trim();
+    return {score,reply,glow,tip};
+  }
+
+  function welcome(){
+    chat.innerHTML=""; history=[];
+    const w={
+      chill:{r:"Hey! I'm Maya AI. No boring textbooks—just real talk. How's your day going?",t:"হাই! আমি মায়া। ইংরেজিতে বা বাংলায় বলো—আমি একদম প্রো বানিয়ে দেব!"},
+      roast:{r:"Welcome to Roast & Fix! Drop an English sentence and let's test your vibe!",t:"একটা ইংরেজি বাক্য লেখো—ভুল হলে মজা করে ঠিক করে দেব!"},
+      roleplay:{r:"Lights, camera, action! We're at a London rooftop cafe. What are we ordering?",t:"ধরো আমরা লন্ডনের এক ক্যাফেতে আছি। কী অর্ডার করবে ইংরেজিতে বলো!"},
+      interview:{r:"Welcome! Tell me something interesting about yourself not on your resume.",t:"ইন্টারভিউ শুরু! নিজের সম্পর্কে আত্মবিশ্বাসের সাথে ২ লাইন ইংরেজিতে বলো।"},
+      quiz:{r:"Quiz Time! How do you say 'আমি আজকাল খুব ব্যস্ত আছি' in natural English?",t:"চ্যালেঞ্জ: 'আমি আজকাল খুব ব্যস্ত আছি' — স্মার্ট ইংরেজিতে কী বলবে?"}
+    }[mode];
+    addMsg("ai",{reply:w.r,tip:w.t});
+    if(autoSpeak) spkBoth(w.r,w.t);
+  }
+
+  async function send(){
+    const text=inp.value.trim(); if(!text)return;
+    addMsg("user",{text}); inp.value=""; st.textContent="● Maya is typing...";
+    history.push({role:"user",parts:[{text}]});
+    try{
+      const res=await fetch("/api/chat",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({system_instruction:{parts:[{text:sysPrompt()}]},contents:history})
+      });
+      const data=await res.json();
+      if(!res.ok) throw new Error(data.error?.message||"Server Error");
+      const raw=data.candidates[0].content.parts[0].text;
+      history.push({role:"model",parts:[{text:raw}]});
+      const p=parseAI(raw); updStats(15); addMsg("ai",p);
+      if(autoSpeak) spkBoth(p.reply,p.tip);
+    }catch(err){
+      addMsg("ai",{reply:"Oops! Connection error.",tip:"সমস্যা হয়েছে: "+err.message});
+      history.pop();
+    }finally{ st.textContent="● Online • Gen-Z Coach"; }
+  }
+
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let rec=null;
+  if(SR){
+    rec=new SR(); rec.interimResults=false;
+    rec.onstart=()=>{$("micBtn").classList.add("rec");st.textContent=micLang==="en-IN"?"● Listening (EN)...":"● শুনছি (বাংলা)...";};
+    rec.onresult=e=>{inp.value=e.results[0][0].transcript;send();};
+    rec.onerror=rec.onend=()=>{$("micBtn").classList.remove("rec");st.textContent="● Online • Gen-Z Coach";};
+  }
+
+  $("langBtn").onclick=()=>{
+    micLang=micLang==="en-IN"?"bn-IN":"en-IN";
+    $("langBtn").textContent=micLang==="en-IN"?"EN":"বাং";
+    $("langBtn").classList.toggle("bn",micLang==="bn-IN");
+  };
+  $("micBtn").onclick=()=>{if(!rec){alert("Google Chrome use korun.");return;}window.speechSynthesis.cancel();rec.lang=micLang;rec.start();};
+  $("sndBtn").onclick=send;
+  inp.onkeypress=e=>{if(e.key==="Enter")send();};
+  $("autoBtn").onclick=()=>{autoSpeak=!autoSpeak;$("autoBtn").classList.toggle("on",autoSpeak);$("autoBtn").textContent=autoSpeak?"🔊 Auto":"🔇 Mute";if(!autoSpeak)window.speechSynthesis.cancel();};
+  $("clrBtn").onclick=welcome;
+
+  document.querySelectorAll(".mbtn").forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll(".mbtn").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on"); mode=b.dataset.m; welcome();
+    };
+  });
+
+  if("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+  updStats(0);
+  welcome();
+})();
+</script>
+</body>
+</html>
